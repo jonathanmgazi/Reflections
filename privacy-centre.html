@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reflections Privacy Centre</title>
+<style>
+  /* ================================================================
+     Reflections Privacy Centre
+     Standalone HTML — no dependencies, no analytics, no tracking.
+     Mirrors the Reflections visual identity: warm charcoal surfaces,
+     restrained amber accent, Fraunces display typography.
+     ================================================================ */
+  :root {
+    color-scheme: dark;
+    --color-bg: #121110;
+    --color-surface: #1a1815;
+    --color-surface-strong: #221f1b;
+    --color-border: #2e2a25;
+    --color-border-strong: #453f36;
+    --color-text: #f2ede3;
+    --color-text-secondary: #b3aa9c;
+    --color-text-muted: #968c7e;
+    --color-accent: #e0aa6e;
+    --color-accent-hover: #ecc08d;
+    --color-accent-soft: color-mix(in srgb, var(--color-accent) 14%, transparent);
+    --color-on-accent: #1c1206;
+    --color-success: #a9d6ae;
+    --color-danger: #f0a8a0;
+    --color-danger-bg: #a83c34;
+    --color-on-danger: #fff6f1;
+    --color-insight: #e3b580;
+    --color-insight-soft: color-mix(in srgb, var(--color-insight) 16%, transparent);
+    --color-question: #a8bf9e;
+    --color-question-soft: color-mix(in srgb, var(--color-question) 16%, transparent);
+    --color-disagreement: #dfa08e;
+    --color-disagreement-soft: color-mix(in srgb, var(--color-disagreement) 16%, transparent);
+    --color-decorative: #7a7264;
+    --focus-ring: 2px solid var(--color-accent);
+    --font-display: 'Fraunces', ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+    --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --text-display: 30px;
+    --leading-display: 1.15;
+    --text-title: 20px;
+    --leading-title: 1.3;
+    --text-body: 15px;
+    --leading-body: 1.6;
+    --text-small: 13px;
+    --leading-small: 1.55;
+    --text-caption: 12px;
+    --leading-caption: 1.5;
+    --text-label: 11.5px;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --content-max: 700px;
+    --nav-width: 220px;
+    --shadow-card: 0 1px 0 rgb(255 255 255 / 3%) inset;
+    --shadow-overlay: 0 16px 40px rgb(0 0 0 / 45%);
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root {
+      --color-bg: #f6f2ea;
+      --color-surface: #fdfaf4;
+      --color-surface-strong: #fffdf9;
+      --color-border: #e6ddcb;
+      --color-border-strong: #cfc3ad;
+      --color-text: #2a2620;
+      --color-text-secondary: #5f574a;
+      --color-text-muted: #6f6557;
+      --color-accent: #8f5c1e;
+      --color-accent-hover: #7d4f16;
+      --color-on-accent: #fff8ee;
+      --color-success: #3d7a48;
+      --color-danger: #a83c34;
+      --color-danger-bg: #a83c34;
+      --color-on-danger: #fff6f1;
+      --color-insight: #8f5c1e;
+      --color-question: #4c6b45;
+      --color-disagreement: #a2523c;
+      --color-decorative: #8d8271;
+      --shadow-card: 0 1px 2px rgb(60 45 20 / 8%);
+      --shadow-overlay: 0 16px 40px rgb(60 45 20 / 25%);
+    }
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, p, figure, dl, dd {
+    margin: 0;
+  }
+
+  ul, ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  button, input, textarea, select {
+    font: inherit;
+    color: inherit;
+  }
+
+  a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  a:hover, a:focus-visible {
+    color: var(--color-accent-hover);
+  }
+
+  :focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  /* ============================ Layout ============================ */
+  .page {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: var(--space-6) var(--space-4);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media (min-width: 900px) {
+    .page {
+      flex-direction: row;
+      padding: var(--space-8) var(--space-10);
+    }
+    .page > nav {
+      flex: 0 0 var(--nav-width);
+      padding-top: var(--space-2);
+      padding-bottom: var(--space-6);
+      position: sticky;
+      top: var(--space-6);
+      height: fit-content;
+    }
+    .page > main {
+      flex: 1;
+      margin-left: var(--space-10);
+      padding-top: 0;
+    }
+  }
+
+  /* ============================ Header ============================ */
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-8);
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-md);
+    background: var(--color-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-on-accent);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1;
+  }
+
+  .brand-text {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-title);
+    letter-spacing: -0.01em;
+  }
+
+  .page-title {
+    font-family: var(--font-display);
+    font-size: var(--text-display);
+    font-weight: 600;
+    line-height: var(--leading-display);
+    margin-bottom: var(--space-2);
+    letter-spacing: -0.02em;
+  }
+
+  .page-kicker {
+    font-size: var(--text-caption);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: var(--space-4);
+  }
+
+  .page-lede {
+    font-size: var(--text-small);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-8);
+    max-width: 42ch;
+  }
+
+  /* ============================ Navigation ============================ */
+  nav {
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  nav h3 {
+    font-size: var(--text-caption);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-3);
+  }
+
+  nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  nav a {
+    display: block;
+    padding: var(--space-2) var(--space-3);
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-small);
+    line-height: 1.4;
+  }
+
+  nav a:hover, nav a:focus-visible {
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+  }
+
+  nav a.current {
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  @media (max-width: 899px) {
+    nav {
+      display: none;
+    }
+  }
+
+  /* ============================ Sections ============================ */
+  section {
+    margin-bottom: var(--space-10);
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: var(--space-8);
+  }
+
+  section:last-of-type {
+    border-bottom: none;
+    margin-bottom: var(--space-6);
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: var(--text-display);
+    font-weight: 600;
+    line-height: var(--leading-display);
+    margin-bottom: var(--space-4);
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-title);
+    font-weight: 600;
+    line-height: var(--leading-title);
+    margin-bottom: var(--space-4);
+    letter-spacing: -0.01em;
+  }
+
+  h3 {
+    font-size: var(--text-small);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-2);
+  }
+
+  p {
+    margin-bottom: var(--space-4);
+  }
+
+  p + p {
+    margin-top: 0;
+  }
+
+  ul {
+    list-style: disc;
+    padding-left: var(--space-4);
+    margin-bottom: var(--space-4);
+  }
+
+  ul li {
+    margin-bottom: var(--space-2);
+    color: var(--color-text-secondary);
+  }
+
+  ul li strong {
+    color: var(--color-text);
+  }
+
+  strong {
+    color: var(--color-text);
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--color-surface-strong);
+    padding: 1px 4px;
+    border-radius: 4px;
+    color: var(--color-accent);
+  }
+
+  /* ============================ Cards & Panels ============================ */
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    margin-bottom: var(--space-6);
+    box-shadow: var(--shadow-card);
+  }
+
+  .card h3 {
+    margin-top: 0;
+    margin-bottom: var(--space-3);
+  }
+
+  .card p:last-child,
+  .card ul:last-child {
+    margin-bottom: 0;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    font-size: var(--text-caption);
+    font-weight: 600;
+    color: var(--color-on-accent);
+    background: var(--color-accent);
+  }
+
+  .badge--neutral {
+    background: var(--color-surface-strong);
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border);
+  }
+
+  /* ============================ Diagram ============================ */
+  .flow-diagram {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    background: var(--color-surface-strong);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    margin-top: var(--space-4);
+  }
+
+  .flow-node {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    font-size: var(--text-small);
+    line-height: 1.4;
+  }
+
+  .flow-node--local {
+    background: var(--color-surface);
+    border-left: 3px solid var(--color-success);
+    color: var(--color-text);
+  }
+
+  .flow-node--groq {
+    background: var(--color-accent-soft);
+    border-left: 3px solid var(--color-accent);
+    color: var(--color-text);
+  }
+
+  .flow-node--none {
+    background: var(--color-surface);
+    border-left: 3px solid var(--color-border);
+    color: var(--color-text-muted);
+  }
+
+  .flow-arrow {
+    width: 100%;
+    height: 1px;
+    background: var(--color-border);
+    margin: var(--space-1) 0;
+    position: relative;
+  }
+
+  .flow-arrow::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -4px;
+    width: 0;
+    height: 0;
+    border-left: 6px solid var(--color-border);
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+  }
+
+  /* ============================ FAQ ============================ */
+  .faq {
+    margin-bottom: var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .faq:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+
+  .faq button {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: var(--space-4) 0;
+    font-family: var(--font-display);
+    font-size: var(--text-small);
+    font-weight: 600;
+    color: var(--color-text);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .faq button:hover {
+    color: var(--color-accent);
+  }
+
+  .faq button::after {
+    content: '+';
+    font-size: var(--text-caption);
+    color: var(--color-text-muted);
+  }
+
+  .faq button[aria-expanded="true"]::after {
+    content: '−';
+    color: var(--color-accent);
+  }
+
+  .faq-content {
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+    font-size: var(--text-small);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-small);
+  }
+
+  .faq-content p {
+    margin-bottom: var(--space-2);
+  }
+
+  .faq-content p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ============================ Tables ============================ */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-small);
+    margin-bottom: var(--space-4);
+  }
+
+  th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  td {
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* ============================ Callouts ============================ */
+  .callout {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-4);
+  }
+
+  .callout--info {
+    background: var(--color-accent-soft);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
+    color: var(--color-text);
+  }
+
+  .callout--warning {
+    background: color-mix(in srgb, var(--color-danger-bg) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-danger-bg) 30%, transparent);
+    color: var(--color-text);
+  }
+
+  .callout p {
+    margin-bottom: var(--space-2);
+  }
+
+  .callout p:last-child {
+    margin-bottom: 0;
+  }
+
+  .callout strong {
+    color: var(--color-text);
+  }
+
+  /* ============================ Footer ============================ */
+  .footer {
+    margin-top: var(--space-10);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+    font-size: var(--text-caption);
+    color: var(--color-text-muted);
+  }
+
+  .footer p {
+    margin-bottom: var(--space-2);
+  }
+
+  .footer p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ============================ Skip link ============================ */
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: var(--space-2);
+    z-index: 100;
+    background: var(--color-surface);
+    color: var(--color-text);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-family: var(--font-sans);
+    font-size: var(--text-small);
+  }
+
+  .skip-link:focus {
+    left: var(--space-2);
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+  <a href="#content" class="skip-link">Skip to content</a>
+
+  <div class="page">
+    <nav aria-label="Sections">
+      <h3>Sections</h3>
+      <ul>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#local-device">What stays on your device</a></li>
+        <li><a href="#ai-integration">When you use AI</a></li>
+        <li><a href="#groq-data-flow">What goes to Groq</a></li>
+        <li><a href="#groq-third-party">Groq third-party processing</a></li>
+        <li><a href="#data-lifecycle">Data lifecycle</a></li>
+        <li><a href="#permissions">Browser permissions</a></li>
+        <li><a href="#controls">Your controls</a></li>
+        <li><a href="#security-limitations">Security limitations</a></li>
+        <li><a href="#faq">Privacy FAQ</a></li>
+        <li><a href="#privacy-policy">Formal privacy policy</a></li>
+        <li><a href="#contact">Contact &amp; policy updates</a></li>
+      </ul>
+    </nav>
+
+    <main id="content">
+      <div class="brand">
+        <div class="brand-mark">R</div>
+        <div class="brand-text">Reflections</div>
+      </div>
+
+      <div class="page-kicker">Privacy Centre</div>
+      <h1 class="page-title">Privacy Centre</h1>
+      <p class="page-lede">Reflections is a quiet companion for turning what you watch into personal understanding and meaningful action. This page explains exactly what data we store, what we send to third parties, and what you control.</p>
+
+      <!-- Introduction -->
+      <section id="introduction">
+        <h2>1. Introduction</h2>
+        <p>Reflections is designed around one principle: <strong>your notes stay on your device</strong>. The extension runs locally in your browser and stores your captures, reflections, actions, and challenges in your browser’s own storage. Nothing is uploaded to Reflections servers, because there are no Reflections servers.</p>
+        <p>The only exception is an optional AI feature, Milestone 5 “Challenge Me.” If you explicitly choose to turn it on, your challenge text is sent to Groq, a third-party AI service, using an API key that <em>you</i> provide and that <em>you</em> control. This page explains exactly what happens in both cases.</p>
+        <div class="callout callout--info">
+          <p><strong>Local-first by default.</strong> Every capture, reflection, action, and revisit is saved in your browser’s local extension storage (<code>chrome.storage.local</code>). Nothing leaves your device unless you explicitly start an AI challenge or tap “Ask a follow-up.”</p>
+        </div>
+      </section>
+
+      <!-- What stays on device -->
+      <section id="local-device">
+        <h2>2. What stays on your device</h2>
+        <p>All of the following data is stored in your browser’s local storage under extension-owned keys. It never leaves your device unless you explicitly use the AI feature.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Data type</th>
+              <th>What is stored</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Episodes</th>
+              <td>YouTube video ID, title, channel name, derived thumbnail URL, and timestamps for videos you watch and capture against.</td>
+            </tr>
+            <tr>
+              <td>Captures</th>
+              <td>Your notes (insights, questions, disagreements) with playback timestamp, capture type, and creation time.</td>
+            </tr>
+            <tr>
+              <td>Reflections</th>
+              <td>Guided reflection answers (Quick or Deep depth), linked capture IDs, draft/completed status, and timestamps.</td>
+            </tr>
+            <tr>
+              <td>Actions</th>
+              <td>Action titles, linked reflection/episode, SMART plan fields, manual check-ins, completion outcomes, and timestamps.</td>
+            </tr>
+            <tr>
+              <td>Challenges</th>
+              <td>Challenge mode, question/answer threads, completion status, and timestamps.</td>
+            </tr>
+            <tr>
+              <td>Revisits</th>
+              <td>Your recall, reconsideration, and application text for completed reflections, plus the original idea snapshot.</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="callout callout--info">
+          <p><strong>Clearing data:</strong> The extension provides a “Clear all saved data” option in History that removes all six storage categories at once. If you uninstall the extension, the browser clears its local extension storage (<code>chrome.storage.local</code>), where supported by the browser.</p>
+        </div>
+      </section>
+
+      <!-- AI integration -->
+      <section id="ai-integration">
+        <h2>3. When you use AI</h2>
+        <p>The Challenge Me feature (Milestone 5) lets you examine one of your own captures from one of five angles: Devil’s Advocate, Find the Assumption, Connect the Dots, Test the Idea, or Apply It Differently. This is entirely optional.</p>
+        <p>AI question generation is powered by <strong>Groq</strong>, a third-party AI inference service. Reflections does not run its own AI models.</p>
+        <div class="callout callout--warning">
+          <p><strong>AI is opt-in only.</strong> Nothing is sent to Groq until you have done all of the following:</p>
+          <ul>
+            <li>Saved a Groq API key in Settings (you create this key in your own Groq account).</li>
+          </ul>
+          <li>Ticked the consent checkbox and clicked “Allow AI questions.”</li>
+          <li>Granted browser permission for the extension to access <code>api.groq.com/*</code>.</li>
+          <li>Explicitly clicked “Start with AI questions” or “Ask a follow-up” in a challenge session.</li>
+          </ul>
+          <p>Manual challenges (without the AI toggle) send nothing to Groq and work exactly as before.</p>
+        </div>
+      </section>
+
+      <!-- What goes to Groq -->
+      <section id="groq-data-flow">
+        <h2>4. What is and isn’t sent to Groq</h2>
+        <div class="flow-diagram">
+          <div class="flow-node flow-node--local">
+            <strong>Your device</strong><br>
+            Capture note · capture type · challenge mode · previous Q&amp;A thread · your API key
+          </div>
+          <div class="flow-arrow"></div>
+          <div class="flow-node flow-node--groq">
+            <strong>Groq API</strong><br>
+            Returns a generated challenge question; no user data is stored by Reflections on Groq’s servers
+          </div>
+          <div class="flow-arrow"></div>
+          <div class="flow-node flow-node--local">
+            <strong>Your device</strong><br>
+            Question is saved to your challenge thread locally; your answer stays on your device
+          </div>
+        </div>
+
+        <h3>Sent to Groq (only when you start an AI challenge or follow-up)</h2>
+        <ul>
+          <li><strong>The capture note</strong> — the text you wrote for the insight, question, or disagreement you are challenging.</li>
+          <li><strong>Capture type</strong> — insight, question, or disagreement.</li>
+          <li><strong>Challenge mode</strong> — which of the five angles you chose.</li>
+          <li><strong>Previous questions and answers</strong> — the verbatim thread of the current challenge session, so Groq can generate context-aware follow-ups.</li>
+          <li><strong>Your Groq API key</strong> — sent in the <code>Authorization</code> header so Groq can authenticate the request.</li>
+        </ul>
+
+        <h3>Not sent to Groq</h2>
+        <ul>
+          <li>Episode title</li>
+          <li>Channel name</li>
+          <li>Video URL or video ID</li>
+          <li>Your other captures</li>
+          <li>Reflections and reflection answers</li>
+          <li>Action titles, plans, or outcomes</li>
+          <li>History or browsing data</li>
+        </ul>
+
+        <div class="callout callout--warning">
+          <p><strong>Your notes may contain personal information.</strong> Even though episode metadata is not sent, the text of your capture notes and answers <em>may</em> include names, locations, or other details you choose to write. Review a note before starting an AI challenge, and use a manual challenge for anything sensitive.</p>
+        </div>
+      </section>
+
+      <!-- Groq third-party -->
+      <section id="groq-third-party">
+        <h2>5. Groq third-party processing</h2>
+        <p>Reflections sends your challenge content to Groq, a third-party AI inference service, over HTTPS. Reflections does not operate Groq’s servers and cannot control how Groq processes the data it receives.</p>
+        <h3>What we tell you about Groq’s handling</h2>
+        <ul>
+          <li><strong>Logging and retention:</strong> Groq does not retain customer inference data (your challenge questions and answers) by default. Groq may temporarily log submitted data only for platform reliability and abuse monitoring, and such logs are retained for up to 30 days unless legally required to retain longer.</li>
+          <li><strong>Zero Data Retention:</strong> All Groq customers may enable Zero Data Retention (ZDR) in Groq Data Controls settings. When ZDR is enabled, Groq will not retain customer data for system reliability and abuse monitoring. Reflections cannot enable or verify ZDR on your behalf.</li>
+          <li><strong>Your responsibility:</strong> You are responsible for your own Groq account and API usage. If you believe a key has been exposed, revoke it in the Groq Console and generate a replacement.</li>
+        </ul>
+        <p>For the most current information, see Groq’s official documentation:</p>
+        <ul>
+          <li><a href="https://console.groq.com/settings/data-controls" target="_blank" rel="noopener noreferrer">Groq Data Controls</a></li>
+          <li><a href="https://console.groq.com/docs/rate-limits" target="_blank" rel="noopener noreferrer">Groq rate limits</a></li>
+          <li><a href="https://console.groq.com/" target="_blank" rel="noopener noreferrer">Groq Console</a></li>
+        </ul>
+      </section>
+
+      <!-- Data lifecycle -->
+      <section id="data-lifecycle">
+        <h2>6. Data lifecycle</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Stage</th>
+              <th>What happens</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Capture</th>
+              <td>You save a note with a playback timestamp. It is stored locally under your episode.</td>
+            </tr>
+            <tr>
+              <td>Reflect</th>
+              <td>You answer guided reflection steps. Answers are stored locally, linked to your episode and captures.</td>
+            </tr>
+            <tr>
+              <td>Challenge (manual)</th>
+              <td>You write an answer to a catalogue prompt. It is stored locally; nothing is sent anywhere.</td>
+            </tr>
+            <tr>
+              <td>Challenge (AI)</th>
+              <td>You consent and click “Ask a follow-up.” Your answer and the challenge thread are sent to Groq; the returned question is stored locally.</td>
+            </tr>
+            <tr>
+              <td>Revisit</th>
+              <td>You recall a reflection idea from memory, then compare and reconsider. The revisit record is saved locally and linked to the original reflection.</td>
+            </tr>
+            <tr>
+              <td>Delete</th>
+              <td>You can delete individual captures, reflections, actions, challenges, or revisits at any time. “Clear all saved data” wipes everything at once.</td>
+            </tr>
+            <tr>
+              <td>Uninstall</th>
+              <td>When you uninstall the extension, the browser clears its local extension storage (<code>chrome.storage.local</code>), including any saved Groq API key, where supported by the browser.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Permissions -->
+      <section id="permissions">
+        <h2>7. Browser permissions explained</h2>
+        <p>Reflections requests only the permissions it needs, and nothing more:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Permission</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>sidePanel</code></th>
+              <td>Opens the Reflections panel from the browser toolbar action.</td>
+            </tr>
+            <tr>
+              <td><code>storage</code></th>
+              <td>Saves episodes, captures, reflections, actions, challenges, revisits, and AI settings locally.</td>
+            </tr>
+            <tr>
+              <td><code>host_permissions: https://*.youtube.com/*</code></th>
+              <td>Lets the content script run on YouTube pages to detect video metadata and playback timestamps, and lets the background read the active tab URL (including after you navigate away from a watch page, so stale context clears). HTTPS only.</td>
+            </tr>
+            <tr>
+              <td><code>optional_host_permissions: https://api.groq.com/*</code></th>
+              <td>Optional. Requested only when you explicitly consent to AI questions. Never granted up front. Used solely to send challenge questions to Groq.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Controls -->
+      <section id="controls">
+        <h2>8. Your controls</h2>
+        <h3>AI consent</h2>
+        <p>AI question generation is off by default. To use it, you must save a Groq API key, tick the consent checkbox, click “Allow AI questions,” and grant the browser’s host-permission prompt for <code>api.groq.com/*</code>. You can turn AI questions off at any time in Settings; no further requests will be sent to Groq.</p>
+        <h3>API key management</h2>
+        <ul>
+          <li>Your Groq API key is stored locally in plaintext. Anyone with access to your browser profile could extract it.</li>
+          <li>Use a dedicated Groq key that you can revoke or rotate, created only for Reflections.</li>
+          <li>You can replace or remove the key in Settings at any time.</li>
+        </ul>
+        <h3>Manual challenges</h2>
+        <p>Challenge Me works entirely without an API key. Manual challenges use the catalogue prompts stored in the extension and send nothing to Groq.</p>
+        <h3>Review before sending</h2>
+        <p>Review your capture note before starting an AI challenge. Your notes may contain personal information you do not want sent to a third party.</p>
+      </section>
+
+      <!-- Security limitations -->
+      <section id="security-limitations">
+        <h2>9. Security limitations</h2>
+        <ul>
+          <li><strong>Local storage is not encryption.</strong> Data in <code>chrome.storage.local</code> is stored by the browser and is accessible to anyone with access to your browser profile or device.</li>
+          <li><strong>API key is plaintext.</strong> Your Groq key is stored unencrypted in local extension storage. Use a dedicated key you can revoke.</li>
+          <li><strong>Groq is a third party.</strong> Reflections cannot control, audit, or delete data once it has been sent to Groq’s servers.</li>
+          <li><strong>No E2EE.</strong> Reflections does not apply end-to-end encryption to data sent to Groq; TLS protects the connection, but Groq sees the content.</li>
+        </ul>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq">
+        <h2>10. Privacy FAQ</h2>
+        <div class="faq">
+          <button aria-expanded="false" aria-controls="faq-1">Does Reflections read my YouTube history?</button>
+          <div class="faq-content" id="faq-1" hidden>
+            <p>No. Reflections only reads the video you are currently watching on a YouTube watch page, and only to detect the video ID, title, and channel for timestamped captures. It does not read your watch history, subscriptions, or other YouTube data.</p>
+          </div>
+        </div>
+        <div class="faq">
+          <button aria-expanded="false" aria-controls="faq-2">Does Reflections sell my data?</button>
+          <div class="faq-content" id="faq-2" hidden>
+            <p>No. Reflections does not sell data. It does not have accounts, does not sync to a server, and does not transmit your notes or reflections to anyone except when you explicitly use the optional AI feature with your own Groq key.</p>
+          </div>
+        </div>
+        <div class="faq">
+          <button aria-expanded="false" aria-controls="faq-3">Can Reflections employees see my notes?</button>
+          <div class="faq-content" id="faq-3" hidden>
+            <p>No. There are no Reflections servers. Your notes are stored in your browser’s local storage and are not transmitted to Reflections.</p>
+          </div>
+        </div>
+        <div class="faq">
+          <button aria-expanded="false" aria-controls="faq-4">What happens if I uninstall?</button>
+          <div class="faq-content" id="faq-4" hidden>
+             <p>When you uninstall the extension, the browser clears its local extension storage (<code>chrome.storage.local</code>), including all captures, reflections, actions, challenges, revisits, and any saved Groq API key, where supported by the browser.</p>
+          </div>
+        </div>
+        <div class="faq">
+          <button aria-expanded="false" aria-controls="faq-5">Do I need a Groq account?</button>
+          <div class="faq-content" id="faq-5" hidden>
+            <p>Only if you want AI challenge questions. Manual challenges work without any API key or external account.</p>
+          </div>
+        </div>
+        <div class="faq">
+          <button aria-expanded="false" aria-controls="faq-6">Is my data encrypted?</button>
+          <div class="faq-content" id="faq-6" hidden>
+            <p>No. Data in the browser’s local extension storage is not encrypted by Reflections, and data sent to Groq is protected by TLS but visible to Groq. Anyone with access to your browser profile could read your stored data.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Formal privacy policy -->
+      <section id="privacy-policy">
+        <h2>11. Formal privacy policy</h2>
+        <p><strong>Effective date:</strong> To be completed before publication.</p>
+        <p>Reflections (“we,” “our”) operates the Reflections browser extension (the “Extension”). This privacy policy explains how we collect, use, store, and share information in connection with the Extension.</p>
+        <h3>Information we collect</h2>
+        <p>Reflections does not create user accounts and does not collect personal information through a service. The Extension stores the following data locally in your browser’s storage:</p>
+        <ul>
+          <li>Captures (notes, type, playback timestamp) associated with YouTube videos you watch.</td>
+          <li>Reflections (guided reflection answers) linked to episodes and captures.</td>
+          <li>Actions (goals, plans, outcomes) linked to reflections or created as personal goals.</td>
+          <li>Challenges and revisits linked to captures and reflections.</td>
+          <li>If you opt in, a Groq API key you provide, stored locally for the purpose of optional AI challenge questions.</td>
+        </ul>
+        <h3>How we use your information</h2>
+        <p>All data is used solely to operate the Extension on your device. Captures and reflections are displayed in the History and Challenge Me views. Actions are displayed in the Actions view. Revisits are linked to reflections for recall exercises.</p>
+        <h3>Information we share</h2>
+        <p>Reflections does not share your information with third parties, except as follows:</p>
+        <ul>
+          <li>If you enable optional AI challenge questions, your challenge note, capture type, challenge mode, and previous questions/answers are sent to Groq, a third-party AI service, using your API key. Episode titles, channel names, video URLs, and other metadata are not sent.</li>
+        </ul>
+        <h3>Data retention</h2>
+        <p>Your data remains in your browser’s local storage until you delete it or uninstall the Extension. When you uninstall the Extension, the browser clears its local extension storage (<code>chrome.storage.local</code>), where supported by the browser. Data sent to Groq is subject to Groq’s own retention policies.</p>
+        <h3>Children</h2>
+        <p>The Extension is not directed at children under 13, and we do not knowingly collect personal information from children.</p>
+        <h3>Changes to this policy</h2>
+        <p>We may update this privacy policy from time to time. The effective date at the top of this page will reflect the most recent update.</p>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact">
+        <h2>11. Contact and policy updates</h2>
+        <p>If you have questions about this Privacy Centre or the Extension’s privacy practices, please contact us using the support channel listed in the Extension’s store listing.</p>
+        <p><strong>Privacy policy effective date:</strong> To be completed before publication.</p>
+        <p><strong>Contact:</strong> reflectionshq@gmail.com</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // FAQ accordion behavior — no dependencies, no analytics
+    document.querySelectorAll('.faq button').forEach(function(button) {
+      button.addEventListener('click', function() {
+        var expanded = button.getAttribute('aria-expanded') === 'true';
+        var content = document.getElementById(button.getAttribute('aria-controls'));
+        button.setAttribute('aria-expanded', !expanded);
+        if (content) {
+          content.hidden = expanded;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
